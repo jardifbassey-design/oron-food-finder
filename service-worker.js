@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "oron-food-finder-v1";
+const CACHE_NAME = "oron-food-finder-v2";
 
 const FILES_TO_CACHE = [
     "./",
@@ -14,9 +14,8 @@ const FILES_TO_CACHE = [
 // INSTALL SERVICE WORKER
 self.addEventListener("install", event => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(FILES_TO_CACHE);
-        })
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(FILES_TO_CACHE))
     );
 
     self.skipWaiting();
@@ -28,36 +27,74 @@ self.addEventListener("activate", event => {
         caches.keys().then(cacheNames => {
             return Promise.all(
                 cacheNames
-                    .filter(name => name !== CACHE_NAME)
-                    .map(name => caches.delete(name))
+                    .filter(cacheName => cacheName !== CACHE_NAME)
+                    .map(cacheName => caches.delete(cacheName))
             );
-        })
+        }).then(() => self.clients.claim())
     );
-
-    self.clients.claim();
 });
 
 // HANDLE WEBSITE REQUESTS
 self.addEventListener("fetch", event => {
-    if (event.request.method !== "GET") return;
+
+    const request = event.request;
+
+    // Only handle GET requests
+    if (request.method !== "GET") {
+        return;
+    }
+
+    const requestURL = new URL(request.url);
+
+    // Only handle requests from this website
+    if (requestURL.origin !== self.location.origin) {
+        return;
+    }
 
     event.respondWith(
-        fetch(event.request)
+        fetch(request)
             .then(response => {
+
+                // Cache successful responses
                 if (response.ok) {
                     const responseCopy = response.clone();
 
                     caches.open(CACHE_NAME).then(cache => {
-                        cache.put(event.request, responseCopy);
+                        cache.put(request, responseCopy);
                     });
                 }
 
                 return response;
             })
-            .catch(() => {
-                return caches.match(event.request).then(cachedResponse => {
-                    return cachedResponse || caches.match("./index.html");
-                });
+            .catch(async () => {
+
+                // First, check whether the requested file is cached
+                const cachedResponse = await caches.match(request);
+
+                if (cachedResponse) {
+                    return cachedResponse;
+                }
+
+                // Only HTML navigation requests can fall back to index.html
+                if (request.mode === "navigate") {
+                    const homepage = await caches.match("./index.html");
+
+                    if (homepage) {
+                        return homepage;
+                    }
+                }
+
+                // Never return HTML for JavaScript, CSS or image requests
+                return new Response(
+                    "The requested resource is unavailable. Please check your internet connection.",
+                    {
+                        status: 503,
+                        statusText: "Service Unavailable",
+                        headers: {
+                            "Content-Type": "text/plain; charset=utf-8"
+                        }
+                    }
+                );
             })
     );
 });
