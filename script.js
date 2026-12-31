@@ -15,7 +15,6 @@ const restaurants = [
         type: "Restaurant",
         location: "Secretariat Road, beside the Fire Service, Oron",
         phone: "+234 911 643 2270",
-
         foods: [
             { name: "Coconut Rice", price: null },
             { name: "White Soup", price: null },
@@ -23,7 +22,6 @@ const restaurants = [
             { name: "Jollof Rice", price: null },
             { name: "Afang Soup", price: null }
         ],
-
         image: "images/exclusive-unique-taste.jpg",
         status: "Restaurant details confirmed"
     },
@@ -33,7 +31,6 @@ const restaurants = [
         type: "Restaurant",
         location: "206 Uyo-Oron Road, Oron, Akwa Ibom",
         phone: "+234 802 749 6500",
-
         foods: [
             "Pilaf",
             "Shawarma",
@@ -47,7 +44,6 @@ const restaurants = [
             "Jollof Rice",
             "Bread"
         ],
-
         image: "images/food-affairs.jpg",
         status: "Menu awaiting confirmation"
     },
@@ -57,12 +53,9 @@ const restaurants = [
         type: "Hotel & Restaurant",
         location: "11 Nduonyi Street, off Ebughu Road, Oron",
         phone: "+234 902 400 0775",
-
         foods: [],
-
         image: "images/may-villa.jpg",
         status: "Hotel and restaurant — menu details awaiting confirmation",
-
         coordinates: [4.79755, 8.23089]
     },
 
@@ -71,13 +64,47 @@ const restaurants = [
         type: "Hotel",
         location: "No. 1 Imowo Lane, off Oyetong Road, Oron, Akwa Ibom",
         phone: "+234 816 740 3702",
-
         foods: [],
-
         image: "images/villademia-hotels.jpg",
         status: "Hotel listing — restaurant menu details awaiting confirmation"
     }
 ];
+
+
+/* =================================
+   GOOGLE ANALYTICS HELPER
+================================= */
+
+function trackEvent(eventName, eventParameters = {}) {
+
+    if (typeof window.gtag === "function") {
+
+        window.gtag("event", eventName, eventParameters);
+
+    } else {
+
+        console.warn("Google Analytics is not available yet.");
+
+    }
+
+}
+
+
+/* =================================
+   TRACK INSTALLED APP OPENINGS
+================================= */
+
+const isInstalledApp =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+if (isInstalledApp) {
+
+    trackEvent("app_opened", {
+        app_name: "Oron Food Finder"
+    });
+
+}
 
 
 /* =================================
@@ -110,8 +137,10 @@ function getFoodName(food) {
 function displayRestaurants(items) {
 
     if (!restaurantList) {
+
         console.error("Restaurant list element was not found.");
         return;
+
     }
 
     restaurantList.innerHTML = "";
@@ -126,6 +155,7 @@ function displayRestaurants(items) {
         `;
 
         return;
+
     }
 
     items.forEach(restaurant => {
@@ -213,6 +243,7 @@ function searchFoods() {
         displayRestaurants(restaurants);
 
         return;
+
     }
 
     const filteredRestaurants = restaurants.filter(restaurant => {
@@ -301,6 +332,10 @@ categoryCards.forEach(card => {
         });
 
         displayRestaurants(filteredRestaurants);
+
+        trackEvent("food_category_selected", {
+            category_name: category
+        });
 
     });
 
@@ -421,7 +456,9 @@ let deferredInstallPrompt = null;
 const installButton = document.getElementById("install-app");
 
 
-/* DETECT APP INSTALLATION AVAILABILITY */
+/* =================================
+   DETECT APP INSTALLATION AVAILABILITY
+================================= */
 
 window.addEventListener("beforeinstallprompt", (event) => {
 
@@ -432,13 +469,24 @@ window.addEventListener("beforeinstallprompt", (event) => {
 });
 
 
-/* HANDLE DOWNLOAD APP BUTTON */
+/* =================================
+   HANDLE DOWNLOAD APP BUTTON
+================================= */
 
 if (installButton) {
 
     installButton.addEventListener("click", async () => {
 
+        // Track download button clicks
+        trackEvent("app_install_click", {
+            app_name: "Oron Food Finder"
+        });
+
+
+        // Browser installation prompt unavailable
         if (!deferredInstallPrompt) {
+
+            trackEvent("app_install_instructions_shown");
 
             alert(
                 "To install Oron Food Finder, open your browser menu and select Install App or Add to Home Screen."
@@ -448,16 +496,26 @@ if (installButton) {
 
         }
 
+
+        // Display installation prompt
         deferredInstallPrompt.prompt();
 
         const result = await deferredInstallPrompt.userChoice;
 
+
+        // Track accepted installation prompt
         if (result.outcome === "accepted") {
 
-            installButton.textContent = "App Installed";
+            trackEvent("app_install_prompt_accepted");
+
+        } else {
+
+            trackEvent("app_install_prompt_dismissed");
 
         }
 
+
+        // Clear the prompt after use
         deferredInstallPrompt = null;
 
     });
@@ -466,10 +524,14 @@ if (installButton) {
 
 
 /* =================================
-   DETECT SUCCESSFUL INSTALLATION
+   CONFIRM SUCCESSFUL APP INSTALLATION
 ================================= */
 
 window.addEventListener("appinstalled", () => {
+
+    trackEvent("app_installed", {
+        app_name: "Oron Food Finder"
+    });
 
     if (installButton) {
 
@@ -478,5 +540,7 @@ window.addEventListener("appinstalled", () => {
         installButton.disabled = true;
 
     }
+
+    console.log("Oron Food Finder was successfully installed!");
 
 });
