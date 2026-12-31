@@ -1,0 +1,574 @@
+
+/* =================================
+   ORON FOOD FINDER
+   Modern Food Marketplace
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #20251f;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.main-header {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* ORON FOOD FINDER BRAND LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 27px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.logo-name {
+    color: #111111;
+    letter-spacing: 0.5px;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+
+.navigation {
+    display: flex;
+    gap: 28px;
+}
+
+.navigation a {
+    color: #454b44;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #f07832;
+}
+
+.location-button {
+    padding: 11px 17px;
+    background: #fff4ec;
+    color: #e66b29;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero-section {
+    min-height: 540px;
+    padding: 70px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: #fffaf6;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 570px;
+}
+
+.hero-tag {
+    color: #e87532;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.15;
+    margin: 18px 0;
+    color: #20251f;
+}
+
+.hero-content h1 span {
+    color: #ef7935;
+}
+
+.hero-content p {
+    color: #73786f;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 9px;
+    padding: 7px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box button {
+    padding: 13px 23px;
+    background: #ef7935;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #d95f20;
+}
+
+.hero-content small {
+    display: block;
+    margin-top: 15px;
+    color: #888;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* GENERAL SECTION */
+
+.categories-section,
+.restaurants-section,
+.map-section {
+    padding: 75px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading span {
+    color: #ef7935;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+/* FOOD CATEGORIES */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+}
+
+.category-card {
+    background: #fff8f2;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 32px;
+    border: 1px solid #f8e9dc;
+    transition: 0.3s;
+    cursor: pointer;
+}
+/* UNIFORM FOOD CATEGORY IMAGES */
+
+.category-card {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.category-card img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+}
+
+.category-card h3 {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    background: #fff0e4;
+}
+
+/* RESTAURANTS */
+
+.restaurants-section {
+    background: #f9faf7;
+}
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.restaurant-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px);
+}
+
+.restaurant-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.restaurant-info {
+    padding: 20px;
+}
+
+.restaurant-info h3 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.restaurant-info p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.restaurant-price {
+    color: #e87532;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* MAP */
+
+/* INTERACTIVE ORON MAP */
+
+#oron-map {
+    width: 100%;
+    height: 420px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    z-index: 1;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 35px 7%;
+    background: #20251f;
+    color: white;
+    text-align: center;
+}
+
+footer h3 {
+    margin-bottom: 7px;
+}
+
+footer p {
+    color: #d0d0d0;
+    margin-bottom: 12px;
+}
+
+footer small {
+    color: #aaa;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .main-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .search-box {
+        margin: auto;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .restaurant-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .main-header {
+        padding: 15px 5%;
+    }
+
+    .location-button {
+        font-size: 11px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+
+    .hero-section {
+        padding: 50px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+
+    .categories-section,
+    .restaurants-section,
+    .map-section {
+        padding: 50px 5%;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .restaurant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+}
+
+/* =================================
+   RESTAURANT OWNER DASHBOARD
+================================= */
+
+#owner-dashboard {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+#restaurant-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#restaurant-form h2 {
+    margin-bottom: 15px;
+    color: #20251f;
+}
+
+#restaurant-form label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#restaurant-form input,
+#restaurant-form select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+#restaurant-form input:focus,
+#restaurant-form select:focus {
+    border-color: #f28c28;
+}
+
+#restaurant-form button {
+    padding: 15px;
+    margin-top: 15px;
+    background: #f28c28;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#restaurant-form button:hover {
+    background: #d97516;
+}
+
+@media (max-width: 600px) {
+    #owner-dashboard {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+}
+
+/* FOOD MENU MANAGEMENT */
+
+.menu-management {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 2px solid #f1f1f1;
+}
+
+.menu-management h2 {
+    color: #20251f;
+    margin-bottom: 10px;
+}
+
+.menu-management > p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+#menu-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#menu-form label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#menu-form input,
+#menu-form select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#menu-form button {
+    padding: 15px;
+    margin-top: 15px;
+    background: #f28c28;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#menu-form button:hover {
+    background: #d97516;
+}
+
+#menu-items {
+    margin-top: 35px;
+}
+
+#menu-items h3 {
+    margin-bottom: 15px;
+}
+/* FOOD CATEGORY NAME STYLING */
+
+.category-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #000000;
+    margin-top: 10px;
+    text-align: center;
+}

@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Owner Dashboard | Oron Food Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h2>Oron Food Finder</h2>
+        </div>
+
+        <nav>
+            <a href="index.html">View Customer Website</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero-section">
+            <div class="hero-content">
+
+                <span class="hero-tag">RESTAURANT PARTNER PORTAL</span>
+
+                <h1>Manage Your <span>Restaurant.</span></h1>
+
+                <p>
+                    Add your restaurant, manage your food categories
+                    and share your available meals with customers
+                    across Oron.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="restaurants-section">
+
+            <div class="section-heading">
+                <span>RESTAURANT MANAGEMENT</span>
+                <h2>Owner Dashboard</h2>
+                <p>Manage your restaurant information and food menu.</p>
+            </div>
+
+            
+<div id="owner-dashboard">
+
+    <form id="restaurant-form">
+
+        <h2>Register Your Restaurant</h2>
+
+        <label>Restaurant Name</label>
+        <input
+            type="text"
+            id="restaurant-name"
+            placeholder="Enter restaurant name"
+            required
+        >
+
+        <label>Owner's Full Name</label>
+        <input
+            type="text"
+            id="owner-name"
+            placeholder="Enter owner's name"
+            required
+        >
+
+        <label>WhatsApp Phone Number</label>
+        <input
+            type="tel"
+            id="restaurant-phone"
+            placeholder="e.g. 2348012345678"
+            required
+        >
+
+        <label>Restaurant Address</label>
+        <input
+            type="text"
+            id="restaurant-address"
+            placeholder="Enter restaurant address in Oron"
+            required
+        >
+
+        <label>Food Categories</label>
+        <select id="restaurant-category" required>
+            <option value="">Select a category</option>
+            <option value="Rice">Rice</option>
+            <option value="Chicken">Chicken</option>
+            <option value="Seafood">Seafood</option>
+            <option value="Soups">Soups</option>
+            <option value="Burgers">Burgers</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Other">Other</option>
+        </select>
+
+       
+        <button type="submit">Register Restaurant</button>
+
+    </form>
+
+    <!-- FOOD MENU MANAGEMENT -->
+
+    <div class="menu-management">
+
+        <h2>Manage Your Food Menu</h2>
+
+        <p>Add the meals your restaurant currently offers.</p>
+
+        <form id="menu-form">
+
+            <label>Food Name</label>
+            <input
+                type="text"
+                id="food-name"
+                placeholder="e.g. Jollof Rice"
+                required
+            >
+
+            <select id="food-category" required>
+    <option value="">Select food category</option>
+
+    <option value="Rice and Stew">Rice and Stew</option>
+    <option value="Jollof Rice">Jollof Rice</option>
+    <option value="Fried Rice">Fried Rice</option>
+    <option value="Coconut Rice">Coconut Rice</option>
+
+    <option value="Egusi Soup">Egusi Soup</option>
+<option value="White Soup">White Soup</option>
+<option value="Banga Soup">Banga Soup</option>
+<option value="Draw Soup">Draw Soup</option>
+<option value="Ogbono Soup">Ogbono Soup</option>
+<option value="Afang Soup">Afang Soup</option>
+<option value="Edikang Ikong">Edikang Ikong</option>
+<option value="Atama Soup">Atama Soup</option>
+<option value="Fisherman's Soup">Fisherman's Soup</option>
+<option value="Okro Soup">Okro Soup</option>
+<option value="Oha Soup">Oha Soup</option>
+<option value="Pounded Yam">Pounded Yam</option>
+<option value="Garri (Eba)">Garri (Eba)</option>
+<option value="Fufu">Fufu</option>
+<option value="Boiled Yam">Boiled Yam</option>
+<option value="Fried Plantain">Fried Plantain</option>
+<option value="Beans and Plantain">Beans and Plantain</option>
+
+    <option value="Chicken">Chicken</option>
+    <option value="Seafood">Seafood</option>
+    <option value="Burgers">Burgers</option>
+    <option value="Pizza">Pizza</option>
+    <option value="Drinks">Drinks</option>
+    <option value="Other">Other</option>
+</select>
+
+            <label>Food Price (₦)</label>
+            <input
+                type="number"
+                id="food-price"
+                placeholder="Enter price"
+                min="0"
+                required
+            >
+
+            <label>Food Picture</label>
+            <input
+                type="file"
+                id="food-image"
+                accept="image/*"
+                required
+            >
+
+            <label>Availability</label>
+            <select id="food-availability" required>
+                <option value="Available">Available</option>
+                <option value="Unavailable">Unavailable</option>
+            </select>
+
+            <button type="submit">Add Food Item</button>
+
+        </form>
+
+        <div id="menu-items">
+            <h3>Your Food Items</h3>
+            <p>No food items added yet.</p>
+        </div>
+
+
+
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>Oron Food Finder</h3>
+        <p>Helping Oron discover great food.</p>
+    </footer>
+<script src="owner.js"></script>
+
+</body>
+</html>
