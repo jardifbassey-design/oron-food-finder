@@ -1,302 +1,586 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQ4XF3T7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Discover restaurants, explore food menus and compare prices across Oron, Akwa Ibom State.">
-    <title>Oron Food Finder | Discover Food Around You</title>
-
-    <!-- LEAFLET MAP CSS -->
-    <link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-    <!-- WEBSITE CSS -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ffffff">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Oron Food Finder">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="images/app-icon-192.png">
-<link rel="icon" type="image/png" href="images/app-icon-192.png">
-</head>
-
-<body>
-
-    
-<!-- HEADER -->
-<header class="main-header">
-    <div class="logo">
-        <img src="images/app-icon-192.png" alt="Oron Food Finder Logo">
-        <span class="logo-name">ORON FOOD FINDER</span>
-    </div>
-
-    <nav class="navigation">
-        <a href="#home">Home</a>
-        <a href="#restaurants">Restaurants</a>
-        <a href="#categories">Food Categories</a>
-        <a href="#map">Explore Map</a>
-    </nav>
-
-   <div class="header-actions">
-    <button class="download-button" id="install-app">
-        ⬇ Download App
-    </button>
-
-    <button class="location-button">
-        📍 Oron, Akwa Ibom
-    </button>
-</div>
-</header>
+/* =================================
+   ORON FOOD FINDER
+   Complete JavaScript Functionality
+================================= */
 
 
+/* =================================
+   RESTAURANT DATA
+================================= */
 
-    <!-- HERO SECTION -->
-    <main>
+const restaurants = [
+    {
+        name: "Exclusive Unique Taste",
+        type: "Restaurant",
+        location: "Secretariat Road, beside the Fire Service, Oron",
+        phone: "+234 911 643 2270",
+        foods: [
+            { name: "Coconut Rice", price: null },
+            { name: "White Soup", price: null },
+            { name: "Fisherman's Soup", price: null },
+            { name: "Jollof Rice", price: null },
+            { name: "Afang Soup", price: null }
+        ],
+        image: "images/exclusive-unique-taste.jpg",
+        status: "Restaurant details confirmed"
+    },
+    {
+        name: "Food Affairs",
+        type: "Restaurant",
+        location: "206 Uyo-Oron Road, Oron, Akwa Ibom",
+        phone: "+234 802 749 6500",
+        foods: [
+            "Pilaf",
+            "Shawarma",
+            "Caesar Salad",
+            "Hamburgers",
+            "Chicken",
+            "Fresh Fish Soups",
+            "Edikang Ikong",
+            "Afang Soup",
+            "Fried Rice",
+            "Jollof Rice",
+            "Bread"
+        ],
+        image: "images/food-affairs.jpg",
+        status: "Menu awaiting confirmation"
+    },
+    {
+        name: "May Villa Suites",
+        type: "Hotel & Restaurant",
+        location: "11 Nduonyi Street, off Ebughu Road, Oron",
+        phone: "+234 902 400 0775",
+        foods: [],
+        image: "images/may-villa.jpg",
+        status: "Hotel and restaurant — menu details awaiting confirmation",
+        coordinates: [4.79755, 8.23089]
+    },
+    {
+        name: "Villademia Hotels",
+        type: "Hotel",
+        location: "No. 1 Imowo Lane, off Oyetong Road, Oron, Akwa Ibom",
+        phone: "+234 816 740 3702",
+        foods: [],
+        image: "images/villademia-hotels.jpg",
+        status: "Hotel listing — restaurant menu details awaiting confirmation"
+    }
+];
 
-        <section class="hero-section" id="home">
 
-            <div class="hero-content">
+/* =================================
+   GOOGLE ANALYTICS
+================================= */
 
-                <span class="hero-tag">YOUR LOCAL FOOD GUIDE</span>
+function trackEvent(eventName, eventParameters = {}) {
+    if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, eventParameters);
+    } else {
+        console.warn("Google Analytics is not available yet.");
+    }
+}
 
-                <h1>
-                    Discover Great Food<br>
-                    <span>Around Oron.</span>
-                </h1>
 
+/* =================================
+   INSTALLED APP DETECTION
+================================= */
+
+function isAppInstalled() {
+    return (
+        (window.matchMedia &&
+            window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true
+    );
+}
+
+if (isAppInstalled()) {
+    trackEvent("app_opened", {
+        app_name: "Oron Food Finder"
+    });
+}
+
+
+/* =================================
+   HTML ELEMENTS
+================================= */
+
+const restaurantList = document.getElementById("restaurant-list");
+const searchInput = document.getElementById("food-search");
+const searchButton = document.getElementById("search-button");
+const categoryCards = document.querySelectorAll(".category-card");
+const installButton = document.getElementById("install-app");
+
+
+/* =================================
+   FOOD NAME HELPER
+================================= */
+
+function getFoodName(food) {
+    return typeof food === "string" ? food : food.name;
+}
+
+
+/* =================================
+   DISPLAY RESTAURANTS AND HOTELS
+================================= */
+
+function displayRestaurants(items) {
+
+    if (!restaurantList) {
+        console.error("Restaurant list element was not found.");
+        return;
+    }
+
+    restaurantList.innerHTML = "";
+
+    if (items.length === 0) {
+        restaurantList.innerHTML = `
+            <p class="no-results">
+                Sorry, no matching food listings found.
+                Try another food name.
+            </p>
+        `;
+        return;
+    }
+
+    items.forEach(restaurant => {
+
+        const card = document.createElement("div");
+        card.className = "restaurant-card";
+
+        const foodsList = restaurant.foods.length > 0
+            ? `
                 <p>
-                    Find your favourite meals, compare restaurant prices
-                    and discover amazing food spots around Oron.
+                    🍽️ ${restaurant.foods.map(getFoodName).join(", ")}
+                </p>
+            `
+            : `<p>Food menu details coming soon.</p>`;
+
+        const phoneDetails = restaurant.phone
+            ? `
+                <p>
+                    📞 <a href="tel:${restaurant.phone}">
+                        Call Business
+                    </a>
                 </p>
 
-                <div class="search-box">
-                    <input
-                        type="text"
-                        id="food-search"
-                        placeholder="Search for rice, chicken, soup..."
-                    >
-
-                    <button id="search-button">Search</button>
-                </div>
-
-                <small>
-                    Explore restaurants and meals across Oron.
-                </small>
-
-            </div>
-
-            <div class="hero-image">
-                <img
-                    src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900"
-                    alt="Delicious freshly prepared food"
-                >
-            </div>
-
-        </section>
-
-
-        <!-- FOOD CATEGORIES -->
-        <section class="categories-section" id="categories">
-
-            <div class="section-heading">
-                <span>EXPLORE FOOD</span>
-                <h2>What are you craving?</h2>
-            </div>
-
-            <div class="categories-grid">
-
-                <div class="category-card" data-category="Rice and Stew">
-                    <img src="images/rice-and-stew.jpg" alt="Rice and Stew">
-                    <h3>Rice and Stew</h3>
-                </div>
-
-                <div class="category-card" data-category="Jollof Rice">
-                    <img src="images/jollof-rice.jpg" alt="Jollof Rice">
-                    <h3>Jollof Rice</h3>
-                </div>
-
-                <div class="category-card" data-category="Fried Rice">
-                    <img src="images/fried-rice.jpg" alt="Fried Rice">
-                    <h3>Fried Rice</h3>
-                </div>
-
-                <div class="category-card" data-category="Coconut Rice">
-                    <img src="images/coconut-rice.jpg" alt="Coconut Rice">
-                    <h3>Coconut Rice</h3>
-                </div>
-
-                <div class="category-card" data-category="Egusi Soup">
-                    <img src="images/egusi-soup.jpg" alt="Egusi Soup">
-                    <h3>Egusi Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="White Soup">
-                    <img src="images/white-soup.jpg" alt="White Soup">
-                    <h3>White Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Banga Soup">
-                    <img src="images/banga-soup.jpg" alt="Banga Soup">
-                    <h3>Banga Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Draw Soup">
-                    <img src="images/draw-soup.jpg" alt="Draw Soup">
-                    <h3>Draw Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Ogbono Soup">
-                    <img src="images/ogbono-soup.jpg" alt="Ogbono Soup">
-                    <h3>Ogbono Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Afang Soup">
-                    <img src="images/afang-soup.jpg" alt="Afang Soup">
-                    <h3>Afang Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Edikang Ikong">
-                    <img src="images/edikang-ikong.jpg" alt="Edikang Ikong">
-                    <h3>Edikang Ikong</h3>
-                </div>
-
-                <div class="category-card" data-category="Atama Soup">
-                    <img src="images/atama-soup.jpg" alt="Atama Soup">
-                    <h3>Atama Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Fisherman's Soup">
-                    <img src="images/fishermans-soup.jpg" alt="Fisherman's Soup">
-                    <h3>Fisherman's Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Okro Soup">
-                    <img src="images/okro-soup.jpg" alt="Okro Soup">
-                    <h3>Okro Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Oha Soup">
-                    <img src="images/oha-soup.jpg" alt="Oha Soup">
-                    <h3>Oha Soup</h3>
-                </div>
-
-                <div class="category-card" data-category="Pounded Yam">
-                    <img src="images/pounded-yam.jpg" alt="Pounded Yam">
-                    <h3>Pounded Yam</h3>
-                </div>
-
-                <div class="category-card" data-category="Garri (Eba)">
-                    <img src="images/garri-eba.jpg" alt="Garri Eba">
-                    <h3>Garri (Eba)</h3>
-                </div>
-
-                <div class="category-card" data-category="Fufu">
-                    <img src="images/fufu.jpg" alt="Fufu">
-                    <h3>Fufu</h3>
-                </div>
-
-                <div class="category-card" data-category="Boiled Yam">
-                    <img src="images/boiled-yam.jpg" alt="Boiled Yam">
-                    <h3>Boiled Yam</h3>
-                </div>
-
-                <div class="category-card" data-category="Fried Plantain">
-                    <img src="images/fried-plantain.jpg" alt="Fried Plantain">
-                    <h3>Fried Plantain</h3>
-                </div>
-
-                <div class="category-card" data-category="Beans and Plantain">
-                    <img src="images/beans-and-plantain.jpg" alt="Beans and Plantain">
-                    <h3>Beans and Plantain</h3>
-                </div>
-
-                <div class="category-card" data-category="Chicken">
-                    <img src="images/chicken.jpg" alt="Chicken">
-                    <h3>Chicken</h3>
-                </div>
-
-                <div class="category-card" data-category="Seafood">
-                    <img src="images/seafood.jpg" alt="Seafood">
-                    <h3>Seafood</h3>
-                </div>
-
-                <div class="category-card" data-category="Burgers">
-                    <img src="images/burgers.jpg" alt="Burgers">
-                    <h3>Burgers</h3>
-                </div>
-
-                <div class="category-card" data-category="Pizza">
-                    <img src="images/pizza.jpg" alt="Pizza">
-                    <h3>Pizza</h3>
-                </div>
-
-                <div class="category-card" data-category="Drinks">
-                    <img src="images/drinks.jpg" alt="Drinks">
-                    <h3>Drinks</h3>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- RESTAURANTS -->
-        <section class="restaurants-section" id="restaurants">
-
-            <div class="section-heading">
-                <span>DISCOVER LOCAL RESTAURANTS</span>
-                <h2>Popular Food Spots in Oron</h2>
                 <p>
-                    Explore local restaurants and discover what they offer.
+                    <a href="https://wa.me/${restaurant.phone.replace(/\D/g, "")}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        💬 Chat on WhatsApp
+                    </a>
                 </p>
-            </div>
+            `
+            : "";
 
-            <div class="restaurant-grid" id="restaurant-list">
-                <!-- Restaurant cards will be added with JavaScript -->
-            </div>
+        card.innerHTML = `
+            <img
+                src="${restaurant.image}"
+                alt="${restaurant.name}"
+                loading="lazy"
+                onerror="this.alt='Image unavailable for ${restaurant.name}'"
+            >
 
-        </section>
+            <div class="restaurant-info">
 
+                <h3>${restaurant.name}</h3>
 
-        <!-- MAP -->
-        <section class="map-section" id="map">
+                <p>🏨 ${restaurant.type || "Restaurant"}</p>
 
-            <div class="section-heading">
-                <span>FIND YOUR WAY</span>
-                <h2>Explore Restaurants on the Map</h2>
-                <p>
-                    Find food spots around Oron, Akwa Ibom State.
+                <p>📍 ${restaurant.location}</p>
+
+                ${phoneDetails}
+
+                ${foodsList}
+
+                <p class="restaurant-status">
+                    ${restaurant.status || ""}
                 </p>
+
             </div>
+        `;
 
-            <div id="oron-map"></div>
+        restaurantList.appendChild(card);
 
-        </section>
+    });
 
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer>
-        <h3>Oron Food Finder</h3>
-        <p>Discover food. Compare prices. Eat better.</p>
-        <small>© 2026 Oron Food Finder. All rights reserved.</small>
-    </footer>
+}
 
 
-    <!-- MAP LIBRARY -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+/* =================================
+   FOOD SEARCH
+================================= */
 
-    <!-- WEBSITE JAVASCRIPT -->
-    <script src="script.js"></script>
+function searchFoods() {
 
-</body>
-</html>
+    if (!searchInput) return;
+
+    const searchTerm = searchInput.value.toLowerCase().trim();
+
+    if (!searchTerm) {
+        displayRestaurants(restaurants);
+        return;
+    }
+
+    const filteredRestaurants = restaurants.filter(restaurant => {
+
+        const restaurantNameMatches =
+            restaurant.name.toLowerCase().includes(searchTerm);
+
+        const restaurantTypeMatches =
+            restaurant.type.toLowerCase().includes(searchTerm);
+
+        const foodMatches = restaurant.foods.some(food =>
+            getFoodName(food).toLowerCase().includes(searchTerm)
+        );
+
+        return (
+            restaurantNameMatches ||
+            restaurantTypeMatches ||
+            foodMatches
+        );
+
+    });
+
+    displayRestaurants(filteredRestaurants);
+
+}
+
+
+/* =================================
+   SEARCH BUTTON AND ENTER KEY
+================================= */
+
+if (searchButton) {
+    searchButton.addEventListener("click", searchFoods);
+}
+
+if (searchInput) {
+    searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            searchFoods();
+        }
+    });
+}
+
+
+/* =================================
+   FOOD CATEGORY FILTER
+================================= */
+
+categoryCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        const category = (card.dataset.category || "").toLowerCase();
+
+        if (!category) return;
+
+        if (searchInput) {
+            searchInput.value = "";
+        }
+
+        const filteredRestaurants = restaurants.filter(restaurant =>
+            restaurant.foods.some(food =>
+                getFoodName(food).toLowerCase().includes(category)
+            )
+        );
+
+        displayRestaurants(filteredRestaurants);
+
+        trackEvent("food_category_selected", {
+            category_name: category
+        });
+
+    });
+
+});
+
+
+/* =================================
+   SHOW ALL RESTAURANTS ON PAGE LOAD
+================================= */
+
+displayRestaurants(restaurants);
+
+
+/* =================================
+   INTERACTIVE MAP OF ORON
+================================= */
+
+const mapContainer = document.getElementById("oron-map");
+
+if (typeof L !== "undefined" && mapContainer) {
+
+    const oronMap = L.map("oron-map").setView(
+        [4.82, 8.23],
+        13
+    );
+
+    L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        {
+            attribution: "Tiles © Esri",
+            maxZoom: 19
+        }
+    ).addTo(oronMap);
+
+    L.marker([4.82, 8.23])
+        .addTo(oronMap)
+        .bindPopup(`
+            <b>Oron, Akwa Ibom State</b><br>
+            Explore local food spots!
+        `);
+
+    L.marker([4.8068289, 8.2228984])
+        .addTo(oronMap)
+        .bindPopup(`
+            <b>Food Affairs</b><br>
+            206 Uyo-Oron Road, Oron<br>
+            Phone: 0802 749 6500
+        `);
+
+    L.marker([4.79755, 8.23089])
+        .addTo(oronMap)
+        .bindPopup(`
+            <b>May Villa Suites</b><br>
+            Hotel & Restaurant<br>
+            11 Nduonyi Street, off Ebughu Road, Oron<br>
+            Phone: 0902 400 0775
+        `);
+
+} else {
+    console.warn("Map library or map container is unavailable.");
+}
+
+
+/* =================================
+   REGISTER SERVICE WORKER
+================================= */
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => {
+                console.log("Oron Food Finder app is ready!");
+            })
+            .catch(error => {
+                console.error("Service worker registration failed:", error);
+            });
+
+    });
+
+}
+
+
+/* =================================
+   APP INSTALLATION
+================================= */
+
+let deferredInstallPrompt = null;
+
+
+/* =================================
+   UPDATE DOWNLOAD BUTTON
+================================= */
+
+function updateInstallButton() {
+
+    if (!installButton) return;
+
+    if (isAppInstalled()) {
+        installButton.textContent = "App Installed";
+        installButton.disabled = true;
+    } else {
+        installButton.textContent = "⬇ Download App";
+        installButton.disabled = false;
+    }
+
+}
+
+
+/* =================================
+   AUTOMATIC INSTALL PROMPT
+================================= */
+
+window.addEventListener("beforeinstallprompt", event => {
+
+    event.preventDefault();
+
+    deferredInstallPrompt = event;
+
+    console.log("Automatic app installation is available.");
+
+    updateInstallButton();
+
+});
+
+
+/* =================================
+   INSTALLATION INSTRUCTIONS
+================================= */
+
+function showInstallationInstructions() {
+
+    const userAgent = navigator.userAgent || "";
+
+    const isIOS =
+        /iPhone|iPad|iPod/i.test(userAgent) ||
+        (
+            navigator.platform === "MacIntel" &&
+            navigator.maxTouchPoints > 1
+        );
+
+    const isAndroid = /Android/i.test(userAgent);
+
+    const isSafari =
+        /Safari/i.test(userAgent) &&
+        !/Chrome|CriOS|Chromium|Edg|OPR|FxiOS/i.test(userAgent);
+
+    if (isIOS) {
+
+        if (isSafari) {
+            alert(
+                "INSTALL ORON FOOD FINDER\n\n" +
+                "1. Tap the Share button in Safari.\n" +
+                "2. Select Add to Home Screen.\n" +
+                "3. Tap Add."
+            );
+        } else {
+            alert(
+                "For iPhone or iPad, open this website in Safari.\n\n" +
+                "Tap Share, select Add to Home Screen, then tap Add."
+            );
+        }
+
+        return;
+    }
+
+    if (isAndroid) {
+
+        alert(
+            "INSTALL ORON FOOD FINDER\n\n" +
+            "1. Open this website in Google Chrome.\n" +
+            "2. Tap the three dots (⋮) at the top right.\n" +
+            "3. Select Install app.\n" +
+            "4. Confirm the installation.\n\n" +
+            "If Chrome says the app is already installed, select Open."
+        );
+
+        return;
+    }
+
+    alert(
+        "INSTALL ORON FOOD FINDER\n\n" +
+        "Look for the Install icon in your browser address bar, " +
+        "or open the browser menu and select Install."
+    );
+
+}
+
+
+/* =================================
+   DOWNLOAD APP BUTTON
+================================= */
+
+if (installButton) {
+
+    updateInstallButton();
+
+    installButton.addEventListener("click", async () => {
+
+        if (isAppInstalled()) {
+
+            updateInstallButton();
+
+            return;
+        }
+
+        trackEvent("app_install_click", {
+            app_name: "Oron Food Finder"
+        });
+
+        if (!deferredInstallPrompt) {
+
+            trackEvent("app_install_instructions_shown", {
+                app_name: "Oron Food Finder"
+            });
+
+            showInstallationInstructions();
+
+            return;
+        }
+
+        try {
+
+            const installPrompt = deferredInstallPrompt;
+
+            deferredInstallPrompt = null;
+
+            installPrompt.prompt();
+
+            const result = await installPrompt.userChoice;
+
+            if (result.outcome === "accepted") {
+
+                trackEvent("app_install_prompt_accepted", {
+                    app_name: "Oron Food Finder"
+                });
+
+            } else {
+
+                trackEvent("app_install_prompt_dismissed", {
+                    app_name: "Oron Food Finder"
+                });
+
+            }
+
+        } catch (error) {
+
+            console.error("App installation error:", error);
+
+            trackEvent("app_install_error", {
+                app_name: "Oron Food Finder"
+            });
+
+            alert(
+                "We could not open the installation prompt. " +
+                "Please use your browser menu to install Oron Food Finder."
+            );
+
+        }
+
+    });
+
+}
+
+
+/* =================================
+   CONFIRM SUCCESSFUL INSTALLATION
+================================= */
+
+window.addEventListener("appinstalled", () => {
+
+    trackEvent("app_installed", {
+        app_name: "Oron Food Finder"
+    });
+
+    deferredInstallPrompt = null;
+
+    updateInstallButton();
+
+    console.log("Oron Food Finder was successfully installed!");
+
+});
+
+
+/* =================================
+   CHECK INSTALLATION ON PAGE LOAD
+================================= */
+
+window.addEventListener("load", () => {
+    updateInstallButton();
+});
