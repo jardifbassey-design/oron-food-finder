@@ -85,11 +85,8 @@ const restaurants = [
 ================================= */
 
 const restaurantList = document.getElementById("restaurant-list");
-
 const searchInput = document.getElementById("food-search");
-
 const searchButton = document.getElementById("search-button");
-
 const categoryCards = document.querySelectorAll(".category-card");
 
 
@@ -260,7 +257,7 @@ if (searchButton) {
 
 if (searchInput) {
 
-    searchInput.addEventListener("keypress", function(event) {
+    searchInput.addEventListener("keydown", function(event) {
 
         if (event.key === "Enter") {
 
@@ -281,7 +278,9 @@ categoryCards.forEach(card => {
 
     card.addEventListener("click", function() {
 
-        const category = card.dataset.category.toLowerCase();
+        const category = (card.dataset.category || "").toLowerCase();
+
+        if (!category) return;
 
         if (searchInput) {
 
@@ -319,10 +318,9 @@ displayRestaurants(restaurants);
    INTERACTIVE MAP OF ORON
 ================================= */
 
-if (
-    typeof L !== "undefined" &&
-    document.getElementById("oron-map")
-) {
+const mapContainer = document.getElementById("oron-map");
+
+if (typeof L !== "undefined" && mapContainer) {
 
     const oronMap = L.map("oron-map").setView(
         [4.82, 8.23],
@@ -375,8 +373,8 @@ if (
 
 } else {
 
-    console.error(
-        "Map library or map container could not be found."
+    console.warn(
+        "Map library or map container is unavailable."
     );
 
 }
@@ -412,3 +410,73 @@ if ("serviceWorker" in navigator) {
     });
 
 }
+
+
+/* =================================
+   ORON FOOD FINDER APP INSTALLATION
+================================= */
+
+let deferredInstallPrompt = null;
+
+const installButton = document.getElementById("install-app");
+
+
+/* DETECT APP INSTALLATION AVAILABILITY */
+
+window.addEventListener("beforeinstallprompt", (event) => {
+
+    event.preventDefault();
+
+    deferredInstallPrompt = event;
+
+});
+
+
+/* HANDLE DOWNLOAD APP BUTTON */
+
+if (installButton) {
+
+    installButton.addEventListener("click", async () => {
+
+        if (!deferredInstallPrompt) {
+
+            alert(
+                "To install Oron Food Finder, open your browser menu and select Install App or Add to Home Screen."
+            );
+
+            return;
+
+        }
+
+        deferredInstallPrompt.prompt();
+
+        const result = await deferredInstallPrompt.userChoice;
+
+        if (result.outcome === "accepted") {
+
+            installButton.textContent = "App Installed";
+
+        }
+
+        deferredInstallPrompt = null;
+
+    });
+
+}
+
+
+/* =================================
+   DETECT SUCCESSFUL INSTALLATION
+================================= */
+
+window.addEventListener("appinstalled", () => {
+
+    if (installButton) {
+
+        installButton.textContent = "App Installed";
+
+        installButton.disabled = true;
+
+    }
+
+});
