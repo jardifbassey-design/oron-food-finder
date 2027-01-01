@@ -1,8 +1,27 @@
 
-/* =================================
+/* =========================================
    ORON FOOD FINDER
-   Modern Food Marketplace
-================================= */
+   MODERN FOOD MARKETPLACE
+   Orange | White | Dark Green
+========================================= */
+
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --primary: #f07832;
+    --primary-dark: #d95f1c;
+    --green: #173d2b;
+    --green-light: #eaf3ed;
+    --dark: #20251f;
+    --text: #555d55;
+    --light: #fffaf6;
+    --white: #ffffff;
+    --border: #eee8e2;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
 
 * {
     margin: 0;
@@ -12,194 +31,226 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: #ffffff;
-    color: #20251f;
+    background: var(--white);
+    color: var(--dark);
     line-height: 1.6;
 }
 
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
 
-/* =================================
-   HEADER
-================================= */
+button {
+    cursor: pointer;
+}
 
-.main-header {
-    width: 100%;
-    min-height: 80px;
-    padding: 15px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    background: #ffffff;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+button:disabled {
+    cursor: not-allowed;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 
-/* BRAND LOGO */
+/* =========================================
+   2. HEADER
+========================================= */
+
+.main-header {
+    width: 100%;
+    min-height: 82px;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    background: var(--white);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 27px;
-    font-weight: 900;
+    gap: 10px;
+    text-decoration: none;
     white-space: nowrap;
 }
 
 .logo img {
-    width: 58px;
-    height: 58px;
+    width: 52px;
+    height: 52px;
     object-fit: contain;
     border-radius: 10px;
 }
 
 .logo-name {
-    color: #111111;
-    letter-spacing: 0.5px;
-    font-size: 25px;
+    color: var(--green);
+    font-size: 21px;
     font-weight: 900;
+    letter-spacing: 0.3px;
 }
-
-
-/* NAVIGATION */
 
 .navigation {
     display: flex;
-    gap: 28px;
+    align-items: center;
+    gap: 20px;
 }
 
 .navigation a {
     color: #454b44;
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: 0.3s;
+    font-size: 13px;
+    font-weight: 700;
+    transition: color 0.3s ease;
 }
 
 .navigation a:hover {
-    color: #f07832;
+    color: var(--primary);
 }
-
-
-/* LOCATION BUTTON */
-
-.location-button {
-    padding: 11px 17px;
-    background: #fff4ec;
-    color: #e66b29;
-    border: none;
-    border-radius: 25px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-
-/* HEADER ACTIONS */
 
 .header-actions {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
+}
+
+.location-button,
+.cart-button {
+    padding: 11px 14px;
+    background: var(--green-light);
+    color: var(--green);
+    border: none;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cart-button {
+    background: #fff2e9;
+    color: var(--primary-dark);
+}
+
+#cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    margin-left: 3px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
 }
 
 
-/* =================================
-   DOWNLOAD APP BUTTON
-================================= */
+/* =========================================
+   3. DOWNLOAD APP BUTTON
+========================================= */
 
 .download-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 50px;
-    padding: 14px 25px;
-    background: #f07832;
-    color: #ffffff;
+    min-height: 44px;
+    padding: 11px 17px;
+    background: var(--primary);
+    color: white;
     border: none;
-    border-radius: 10px;
-    font-size: 17px;
+    border-radius: 9px;
+    font-size: 13px;
     font-weight: 800;
     white-space: nowrap;
-    cursor: pointer;
-    transition: 0.3s ease;
-    box-shadow: 0 4px 12px rgba(240, 120, 50, 0.20);
+    box-shadow: 0 4px 12px rgba(240, 120, 50, 0.2);
+    transition: 0.3s;
 }
 
 .download-button:hover {
-    background: #d95f1c;
+    background: var(--primary-dark);
     transform: translateY(-2px);
-}
-
-.download-button:active {
-    transform: scale(0.97);
 }
 
 .download-button:disabled {
     opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
 }
 
 
-/* =================================
-   HERO SECTION
-================================= */
+/* =========================================
+   4. HERO SECTION
+========================================= */
 
 .hero-section {
-    min-height: 540px;
-    padding: 70px 7%;
+    min-height: 550px;
+    padding: 75px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 50px;
-    background: #fffaf6;
+    gap: 55px;
+    background: var(--light);
 }
 
 .hero-content {
     flex: 1;
-    max-width: 570px;
+    max-width: 590px;
 }
 
-.hero-tag {
-    color: #e87532;
+.hero-tag,
+.section-label {
+    color: var(--primary-dark);
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 2px;
 }
 
 .hero-content h1 {
-    font-size: clamp(38px, 5vw, 60px);
-    line-height: 1.15;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.13;
     margin: 18px 0;
-    color: #20251f;
+    color: var(--green);
 }
 
 .hero-content h1 span {
-    color: #ef7935;
+    color: var(--primary);
 }
 
 .hero-content p {
-    color: #73786f;
+    color: var(--text);
     font-size: 16px;
     margin-bottom: 25px;
+    max-width: 520px;
 }
 
 .search-box {
     display: flex;
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
     background: white;
-    border-radius: 9px;
+    border-radius: 11px;
     padding: 7px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow);
 }
 
 .search-box input {
@@ -213,16 +264,26 @@ body {
 
 .search-box button {
     padding: 13px 23px;
-    background: #ef7935;
+    background: var(--primary);
     color: white;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     font-weight: bold;
-    cursor: pointer;
+    transition: 0.3s;
 }
 
 .search-box button:hover {
-    background: #d95f20;
+    background: var(--primary-dark);
+}
+
+.hero-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .hero-content small {
@@ -233,25 +294,53 @@ body {
 
 .hero-image {
     flex: 1;
-    max-width: 500px;
+    max-width: 510px;
 }
 
 .hero-image img {
     width: 100%;
-    height: 380px;
+    height: 390px;
     object-fit: cover;
     border-radius: 22px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
 }
 
 
-/* =================================
-   GENERAL SECTIONS
-================================= */
+/* =========================================
+   5. MARKETPLACE INTRODUCTION
+========================================= */
+
+.marketplace-intro {
+    padding: 55px 7%;
+    text-align: center;
+    background: var(--green);
+    color: white;
+}
+
+.marketplace-intro .section-label {
+    color: #ffbd91;
+}
+
+.marketplace-intro h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.marketplace-intro p {
+    color: #e2e9e4;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* =========================================
+   6. GENERAL SECTIONS
+========================================= */
 
 .categories-section,
 .restaurants-section,
-.map-section {
+.map-section,
+.featured-meals-section {
     padding: 75px 7%;
 }
 
@@ -261,38 +350,39 @@ body {
 }
 
 .section-heading span {
-    color: #ef7935;
+    color: var(--primary-dark);
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 2px;
 }
 
 .section-heading h2 {
+    color: var(--green);
     font-size: 32px;
     margin: 8px 0;
 }
 
 .section-heading p {
-    color: #777;
+    color: var(--text);
+    font-size: 14px;
 }
 
 
-/* =================================
-   FOOD CATEGORIES
-================================= */
+/* =========================================
+   7. FOOD CATEGORIES
+========================================= */
 
 .categories-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 18px;
 }
 
 .category-card {
     background: #fff8f2;
-    padding: 25px 10px;
+    padding: 12px;
     text-align: center;
-    border-radius: 12px;
-    font-size: 32px;
+    border-radius: 13px;
     border: 1px solid #f8e9dc;
     transition: 0.3s;
     cursor: pointer;
@@ -302,53 +392,189 @@ body {
 .category-card img {
     display: block;
     width: 100%;
-    height: 160px;
+    height: 145px;
     object-fit: cover;
     object-position: center;
-    border-radius: 10px;
+    border-radius: 9px;
 }
 
 .category-card h3 {
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 700;
-    color: #000000;
-    margin-top: 10px;
-    text-align: center;
+    color: var(--green);
+    margin-top: 11px;
 }
 
 .category-card:hover {
     transform: translateY(-5px);
     background: #fff0e4;
+    box-shadow: var(--shadow);
 }
 
 
-/* =================================
-   RESTAURANTS
-================================= */
+/* =========================================
+   8. FEATURED MEALS
+========================================= */
+
+.featured-meals-section {
+    background: #fffaf6;
+}
+
+.featured-meals-grid,
+#featured-meals-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.loading-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text);
+    padding: 25px;
+}
+
+.featured-meal-card {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featured-meal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.featured-meal-card > img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.featured-meal-info {
+    padding: 16px;
+}
+
+.featured-meal-info h3 {
+    color: var(--green);
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.featured-meal-info p {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.featured-meal-info .food-price {
+    color: var(--primary-dark);
+    font-weight: 800;
+}
+
+
+/* =========================================
+   9. OFFERS / PROMOTIONAL SECTION
+========================================= */
+
+.offers-section {
+    margin: 20px 7%;
+    padding: 55px 45px;
+    background: var(--green);
+    color: white;
+    border-radius: 18px;
+}
+
+.offers-content {
+    max-width: 650px;
+}
+
+.offers-content .section-label {
+    color: #ffbd91;
+}
+
+.offers-content h2 {
+    font-size: 32px;
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.offers-content p {
+    color: #e2e9e4;
+    margin-bottom: 20px;
+}
+
+.offers-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.offers-link:hover {
+    background: var(--primary-dark);
+}
+
+
+/* =========================================
+   10. RESTAURANTS
+========================================= */
 
 .restaurants-section {
-    background: #f9faf7;
+    background: #f7f9f6;
+}
+
+/* Homepage restaurant listing and search results */
+
+#restaurant-list,
+#search-results-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+#restaurant-list .restaurant-card,
+#search-results-list .restaurant-card {
+    width: 100%;
+    min-width: 0;
 }
 
 .restaurant-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
 .restaurant-card {
+    min-width: 0;
     background: white;
     border-radius: 14px;
     overflow: hidden;
+    border: 1px solid var(--border);
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
     transition: 0.3s;
 }
 
 .restaurant-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
 }
 
-.restaurant-card img {
+/* Only the restaurant's main image gets this styling.
+   Food images inside the menu are styled separately below. */
+
+.restaurant-card > img {
+    display: block;
     width: 100%;
     height: 210px;
     object-fit: cover;
@@ -359,26 +585,209 @@ body {
 }
 
 .restaurant-info h3 {
+    color: var(--green);
     font-size: 19px;
     margin-bottom: 6px;
 }
 
 .restaurant-info p {
-    color: #777;
+    color: var(--text);
     font-size: 13px;
     margin-bottom: 8px;
 }
 
-.restaurant-price {
-    color: #e87532;
-    font-weight: bold;
-    font-size: 14px;
+.restaurant-info a {
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.restaurant-info a:hover {
+    text-decoration: underline;
+}
+
+.restaurant-info h4 {
+    color: var(--green);
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.restaurant-status {
+    margin-top: 15px;
+    padding: 9px 11px;
+    background: var(--green-light);
+    color: var(--green) !important;
+    border-radius: 8px;
+    font-size: 12px !important;
 }
 
 
-/* =================================
-   MAP
-================================= */
+/* =========================================
+   11. VERTICAL FOOD MENU LIST
+========================================= */
+
+.restaurant-food-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    margin-top: 15px;
+    padding: 0;
+}
+
+.restaurant-food-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    list-style: none;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Higher specificity prevents the restaurant's main image
+   styling from stretching the individual food pictures. */
+
+.restaurant-card .restaurant-food-item .food-card-image {
+    display: block;
+    width: 105px;
+    height: 100px;
+    flex: 0 0 105px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 11px;
+    background: #f5f5f5;
+}
+
+.food-card-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.food-card-details strong {
+    display: block;
+    color: var(--green);
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 7px;
+}
+
+.food-card-details .food-price,
+.food-card-details span {
+    display: block;
+    color: #777777;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+
+/* =========================================
+   12. FOOD ORDER BUTTONS
+========================================= */
+
+.food-order-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.food-order-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.food-order-button .order-icon {
+    font-size: 17px;
+}
+
+
+/* =========================================
+   13. NO SEARCH RESULTS
+========================================= */
+
+.no-search-results {
+    grid-column: 1 / -1;
+    padding: 30px;
+    background: var(--green-light);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.no-search-results h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.no-search-results p {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.no-search-results a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   14. CUSTOMER INFORMATION
+========================================= */
+
+.customer-info-section {
+    padding: 55px 7%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    background: white;
+}
+
+.customer-info-card {
+    padding: 28px 22px;
+    text-align: center;
+    background: #fff8f2;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.customer-info-card span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.customer-info-card h3 {
+    color: var(--green);
+    margin-bottom: 7px;
+}
+
+.customer-info-card p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   15. MAP
+========================================= */
 
 #oron-map {
     width: 100%;
@@ -389,206 +798,462 @@ body {
 }
 
 
-/* =================================
-   FOOTER
-================================= */
+/* =========================================
+   16. SHOPPING CART PANEL
+========================================= */
 
-footer {
-    padding: 35px 7%;
-    background: #20251f;
-    color: white;
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(420px, 100%);
+    height: 100vh;
+    height: 100dvh;
+    padding: 25px;
+    background: white;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+    z-index: 2000;
+    overflow-y: auto;
+}
+
+.cart-panel[hidden] {
+    display: none !important;
+}
+
+.cart-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-panel-header h2 {
+    color: var(--green);
+    font-size: 21px;
+}
+
+#close-cart {
+    width: 36px;
+    height: 36px;
+    background: #fff0e4;
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+#cart-items {
+    padding: 25px 0;
+    color: var(--text);
+}
+
+.empty-cart {
     text-align: center;
+    padding: 20px 5px;
+    color: var(--text);
 }
 
-footer h3 {
-    margin-bottom: 7px;
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
 }
 
-footer p {
-    color: #d0d0d0;
+.cart-item-details {
+    min-width: 0;
+}
+
+.cart-item-details h4 {
+    color: var(--green);
+    margin-bottom: 4px;
+}
+
+.cart-item-details p {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.cart-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 9px;
+}
+
+.cart-quantity-controls button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 7px;
+    background: var(--green-light);
+    color: var(--green);
+    font-weight: 800;
+}
+
+.remove-cart-item {
+    border: none;
+    background: transparent;
+    color: #c0392b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cart-summary {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.cart-summary p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.cart-summary strong {
+    color: var(--green);
+}
+
+#checkout-button {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+#checkout-button:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+#checkout-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   17. GUEST CHECKOUT FORM
+========================================= */
+
+.checkout-area {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.checkout-area h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.checkout-area > p,
+.checkout-area form > p {
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.checkout-area form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.checkout-area label {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.checkout-area input,
+.checkout-area select,
+.checkout-area textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: var(--dark);
+}
+
+.checkout-area textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.checkout-area input:focus,
+.checkout-area select:focus,
+.checkout-area textarea:focus {
+    border-color: var(--primary);
+}
+
+.checkout-area form button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.checkout-area form button:hover {
+    background: var(--primary-dark);
+}
+
+
+/* =========================================
+   18. FOOD ORDER PREVIEW WINDOW
+========================================= */
+
+.food-order-preview[hidden] {
+    display: none !important;
+}
+
+.food-order-preview {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+}
+
+.food-preview-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.food-preview-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    max-height: calc(100vh - 36px);
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    animation: foodPreviewAppear 0.25s ease;
+}
+
+.food-preview-image {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.food-preview-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #222222;
+    font-size: 27px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.food-preview-content {
+    padding: 22px;
+}
+
+.food-preview-label {
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.food-preview-content h2 {
+    color: var(--green);
+    font-size: 25px;
+    margin: 0 0 8px;
+}
+
+.food-preview-restaurant {
+    color: #666666;
+    font-size: 14px;
     margin-bottom: 12px;
 }
 
-footer small {
-    color: #aaa;
+.food-preview-price {
+    color: var(--primary-dark);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.food-preview-location {
+    color: #555555;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.food-preview-notice {
+    background: var(--green-light);
+    color: var(--green);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.food-preview-continue {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.food-preview-continue:hover {
+    background: var(--primary-dark);
+}
+
+.food-preview-cancel {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: none;
+    background: transparent;
+    color: #666666;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@keyframes foodPreviewAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 
-/* =================================
-   RESPONSIVE DESIGN
-   TABLETS
-================================= */
+/* =========================================
+   19. FOOTER
+========================================= */
 
-@media (max-width: 900px) {
+.main-footer {
+    padding: 45px 7% 20px;
+    background: var(--green);
+    color: white;
+}
 
-    .main-header {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    padding-bottom: 30px;
+}
 
-    .navigation {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
+.footer-content h3 {
+    margin-bottom: 8px;
+    font-size: 21px;
+}
 
-    .hero-section {
-        flex-direction: column;
-        text-align: center;
-    }
+.footer-content p {
+    max-width: 400px;
+    color: #d0ded4;
+    font-size: 14px;
+}
 
-    .hero-content {
-        max-width: 100%;
-    }
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
 
-    .search-box {
-        margin: auto;
-    }
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
 
-    .hero-image {
-        width: 100%;
-    }
+.footer-links a:hover {
+    color: #ffbd91;
+}
 
-    .categories-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
 
-    .restaurant-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
+.footer-bottom small {
+    color: #c6d1c9;
+    font-size: 11px;
 }
 
 
-/* =================================
-   MOBILE PHONES
-================================= */
-
-@media (max-width: 550px) {
-
-    .main-header {
-        padding: 12px 5%;
-        justify-content: center;
-        gap: 12px;
-    }
-
-    .logo {
-        justify-content: center;
-        gap: 8px;
-        width: 100%;
-    }
-
-    .logo img {
-        width: 48px;
-        height: 48px;
-    }
-
-    .logo-name {
-        font-size: 20px;
-    }
-
-    .header-actions {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        width: 100%;
-        gap: 10px;
-    }
-
-    .download-button {
-        min-height: 52px;
-        padding: 14px 24px;
-        font-size: 17px;
-        border-radius: 10px;
-        width: auto;
-        max-width: 100%;
-    }
-
-    .location-button {
-        font-size: 12px;
-        padding: 12px 16px;
-    }
-
-    .navigation {
-        gap: 12px;
-    }
-
-    .navigation a {
-        font-size: 12px;
-    }
-
-    .hero-section {
-        padding: 50px 5%;
-    }
-
-    .hero-content h1 {
-        font-size: 38px;
-    }
-
-    .hero-image img {
-        height: 250px;
-    }
-
-    .categories-section,
-    .restaurants-section,
-    .map-section {
-        padding: 50px 5%;
-    }
-
-    .categories-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .restaurant-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .section-heading h2 {
-        font-size: 25px;
-    }
-
-    #oron-map {
-        height: 350px;
-    }
-
-}
-
-
-/* =================================
-   RESTAURANT OWNER DASHBOARD
-================================= */
+/* =========================================
+   20. RESTAURANT OWNER DASHBOARD
+========================================= */
 
 #owner-dashboard {
     max-width: 750px;
     margin: 40px auto;
     padding: 30px;
-    background: #ffffff;
+    background: white;
     border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow);
 }
 
-#restaurant-form {
+#restaurant-form,
+#menu-form {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-#restaurant-form h2 {
+#restaurant-form h2,
+.menu-management h2 {
+    color: var(--green);
     margin-bottom: 15px;
-    color: #20251f;
 }
 
-#restaurant-form label {
+#restaurant-form label,
+#menu-form label {
     font-weight: bold;
     margin-top: 8px;
 }
 
 #restaurant-form input,
-#restaurant-form select {
+#restaurant-form select,
+#menu-form input,
+#menu-form select {
     width: 100%;
     padding: 14px;
     border: 1px solid #ddd;
@@ -598,42 +1263,28 @@ footer small {
 }
 
 #restaurant-form input:focus,
-#restaurant-form select:focus {
-    border-color: #f28c28;
+#restaurant-form select:focus,
+#menu-form input:focus,
+#menu-form select:focus {
+    border-color: var(--primary);
 }
 
-#restaurant-form button {
+#restaurant-form button,
+#menu-form button {
     padding: 15px;
     margin-top: 15px;
-    background: #f28c28;
+    background: var(--primary);
     color: white;
     border: none;
     border-radius: 8px;
     font-size: 16px;
     font-weight: bold;
-    cursor: pointer;
 }
 
-#restaurant-form button:hover {
-    background: #d97516;
+#restaurant-form button:hover,
+#menu-form button:hover {
+    background: var(--primary-dark);
 }
-
-
-/* OWNER DASHBOARD MOBILE */
-
-@media (max-width: 600px) {
-
-    #owner-dashboard {
-        margin: 20px 15px;
-        padding: 20px;
-    }
-
-}
-
-
-/* =================================
-   FOOD MENU MANAGEMENT
-================================= */
 
 .menu-management {
     margin-top: 45px;
@@ -641,50 +1292,9 @@ footer small {
     border-top: 2px solid #f1f1f1;
 }
 
-.menu-management h2 {
-    color: #20251f;
-    margin-bottom: 10px;
-}
-
 .menu-management > p {
-    color: #777;
+    color: var(--text);
     margin-bottom: 25px;
-}
-
-#menu-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-#menu-form label {
-    font-weight: bold;
-    margin-top: 8px;
-}
-
-#menu-form input,
-#menu-form select {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 15px;
-}
-
-#menu-form button {
-    padding: 15px;
-    margin-top: 15px;
-    background: #f28c28;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-#menu-form button:hover {
-    background: #d97516;
 }
 
 #menu-items {
@@ -694,3 +1304,310 @@ footer small {
 #menu-items h3 {
     margin-bottom: 15px;
 }
+
+
+/* =========================================
+   21. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .main-header {
+        flex-wrap: wrap;
+    }
+    #restaurant-list,
+#search-results-list {
+    grid-template-columns: 1fr;
+}
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding-top: 8px;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .hero-section {
+        gap: 30px;
+    }
+
+    .restaurant-grid,
+    .featured-meals-grid,
+    #featured-meals-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   22. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .main-header {
+        padding: 12px 5%;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .logo {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo-name {
+        font-size: 19px;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .location-button,
+    .cart-button {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .download-button {
+        min-height: 40px;
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .navigation {
+        gap: 12px;
+        padding: 5px 0;
+    }
+
+    .navigation a {
+        font-size: 11px;
+    }
+
+    .hero-section {
+        padding: 48px 5%;
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .search-box {
+        margin: auto;
+    }
+
+    .search-box input {
+        font-size: 12px;
+        padding: 11px 7px;
+    }
+
+    .search-box button {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    .hero-benefits {
+        justify-content: center;
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+
+    .marketplace-intro {
+        padding: 40px 5%;
+    }
+
+    .marketplace-intro h2 {
+        font-size: 25px;
+    }
+
+    .categories-section,
+    .restaurants-section,
+    .map-section,
+    .featured-meals-section {
+        padding: 50px 5%;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card {
+        padding: 9px;
+    }
+
+    .category-card img {
+        height: 120px;
+    }
+
+    .category-card h3 {
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .restaurant-grid,
+    .featured-meals-grid,
+    #featured-meals-list {
+        grid-template-columns: 1fr;
+    }
+
+    #restaurant-list,
+    #search-results-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .offers-section {
+        margin: 10px 5%;
+        padding: 35px 22px;
+    }
+
+    .offers-content h2 {
+        font-size: 25px;
+    }
+
+    .customer-info-section {
+        padding: 40px 5%;
+        grid-template-columns: 1fr;
+    }
+
+    #oron-map {
+        height: 350px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .footer-links {
+        gap: 12px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #owner-dashboard {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    .cart-panel {
+        padding: 20px;
+    }
+
+    .restaurant-card .restaurant-food-item .food-card-image {
+        width: 85px;
+        height: 85px;
+        flex-basis: 85px;
+    }
+
+    .restaurant-food-item {
+        gap: 10px;
+        padding: 9px;
+    }
+
+    .food-order-button {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .food-preview-overlay {
+        padding: 12px;
+    }
+
+    .food-preview-image {
+        height: 190px;
+    }
+
+    .food-preview-content {
+        padding: 18px;
+    }
+
+    .food-preview-content h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* =========================================
+   23. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .logo-name {
+        font-size: 16px;
+    }
+
+    .hero-content h1 {
+        font-size: 33px;
+    }
+
+    .navigation {
+        gap: 9px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .restaurant-card .restaurant-food-item .food-card-image {
+        width: 75px;
+        height: 75px;
+        flex-basis: 75px;
+    }
+
+    .food-card-details strong {
+        font-size: 13px;
+    }
+
+    .food-order-button {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+}
+
+
+/* =========================================
+   END OF ORON FOOD FINDER STYLES
+========================================= */
