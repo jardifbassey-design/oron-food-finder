@@ -68,9 +68,29 @@ const restaurants = [
         phone: "+234 816 740 3702",
         foods: [],
         image: "images/villademia-hotels.jpg",
-        status: "Hotel listing — restaurant menu details awaiting confirmation"
-    }
+       status: "Hotel listing — restaurant menu details awaiting confirmation"
+    },
 
+    {
+        id: "gloreign-pastries",
+        name: "Gloreign Pastries",
+        type: "Pastry & Bakery",
+        location: "Oron, Akwa Ibom State",
+        phone: "+234 703 163 0501",
+        foods: [
+            "Chin Chin",
+            "Small Chops",
+            "Meat Pie",
+            "Fish Pie",
+            "Egg Roll",
+            "Doughnuts",
+            "Puff Puff",
+            "Buns",
+            "Shawarma"
+        ],
+        image: "images/gloreign-assorted.jpg",
+        status: "Homemade pastries — Home delivery available"
+    }
 ];
 
 
@@ -204,7 +224,16 @@ const temporaryFoodImages = {
     "Chicken": "images/chicken.jpg",
     "Fresh Fish Soups": "images/seafood.jpg",
     "Edikang Ikong": "images/edikang-ikong.jpg",
-    "Fried Rice": "images/fried-rice.jpg"
+   "Fried Rice": "images/fried-rice.jpg",
+// Gloreign Pastries - Individual Product Images
+"Chin Chin": "images/gloreign-chinchin.jpg",
+"Small Chops": "images/gloreign-small-chops.jpg",
+"Meat Pie": "images/gloreign-meat-pie.jpg",
+"Fish Pie": "images/gloreign-fish-pie.jpg",
+"Egg Roll": "images/gloreign-egg-roll.jpg",
+"Doughnuts": "images/gloreign-doughnuts.jpg",
+"Puff Puff": "images/gloreign-puff-puff.jpg",
+"Buns": "images/gloreign-buns.jpg"
 
 };
 
